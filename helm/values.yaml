@@ -1,0 +1,37 @@
+global:
+  name: fullstack-app
+
+frontend:
+  replicas: 2
+  image:
+    repository: hagerramadan/frontend
+    tag: "1.9"
+  service:
+    port: 80
+
+backend:
+  replicas: 2
+  image:
+    repository: hagerramadan/backend
+    tag: "1.6"
+  service:
+    port: 5000
+  environment:
+    DATABASE_HOST: fullstack-app-dev-database
+    DATABASE_PORT: "5432"
+    DATABASE_USERNAME: postgres
+    DATABASE_PASSWORD: postgres
+
+database:
+  image:
+    repository: postgres
+    tag: "15"
+  storageSize: 10Gi
+  secret:
+    username: postgres
+    password: postgres
+    database: microservices_db
+
+ingress:
+  enabled: true
+  host: frontend.local
